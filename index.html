@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oliver's Spaces | Bespoke Architecture &amp; Spatial Design — oliversspaces.one</title>
+  <meta name="description" content="Oliver's Spaces (oliversspaces.one) — Bespoke residential architecture, modular living retreats, acoustic workspaces, and biophilic spatial design studio." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display), Plus Jakarta Sans (UI), JetBrains Mono (Architectural Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration with Class-Based Dark Mode -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            stoneArch: {
+              50: '#FAF9F6',   // Warm Alabaster Canvas
+              100: '#F3F1EC',  // Limestone Surface
+              200: '#E5E1D8',  // Travertine Hairline
+              300: '#D1CBC0',
+              700: '#4A4741',
+              800: '#272623',  // Dark Charcoal Card
+              900: '#181816',  // Deep Obsidian Canvas
+              950: '#111110',
+            },
+            terracotta: {
+              500: '#B85D3B',
+              600: '#9E4B2D',
+              400: '#D47855',
+            },
+            sage: {
+              600: '#4A6356',
+              500: '#5C7A6B',
+              100: '#E7EFEA',
+            }
+          },
+          boxShadow: {
+            'editorial': '0 18px 40px -15px rgba(24, 24, 22, 0.08)',
+            'card-subtle': '0 4px 20px -2px rgba(24, 24, 22, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Page view transition */
+    .page-enter {
+      animation: architecturalFade 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes architecturalFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle architectural drafting grid background */
+    .drafting-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(168, 162, 158, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 162, 158, 0.11) 1px, transparent 1px);
+    }
+
+    .dark .drafting-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A8A29E;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-stoneArch-50 text-stoneArch-900 dark:bg-stoneArch-900 dark:text-stoneArch-50 font-sans antialiased selection:bg-terracotta-500 selection:text-white transition-colors duration-300 flex flex-col min-h-screen">
+
+  <!-- Top Architectural Studio Strip -->
+  <div class="border-b border-stoneArch-200 dark:border-stoneArch-800 bg-stoneArch-100/80 dark:bg-stoneArch-950/90 text-xs py-2 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-stoneArch-700 dark:text-stoneArch-300">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-sage-500"></span>
+          Q1/Q2 2027 Commissions Open
+        </span>
+        <span class="hidden md:inline text-stoneArch-300 dark:text-stoneArch-700">|</span>
+        <span class="hidden md:inline">Copenhagen &bull; Portland &bull; Kyoto</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="mailto:studio@oliversspaces.one" class="hover:text-terracotta-500 transition-colors">studio@oliversspaces.one</a>
+        <span class="text-stoneArch-300 dark:text-stoneArch-700">|</span>
+        <span>oliversspaces.one</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-40 bg-stoneArch-50/90 dark:bg-stoneArch-900/90 backdrop-blur-md border-b border-stoneArch-200 dark:border-stoneArch-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Identity -->
+        <a href="#/" onclick="navigateTo('/')" class="flex items-center gap-3.5 group focus:outline-none">
+          <!-- Custom Geometric Monogram SVG -->
+          <div class="w-10 h-10 rounded-xl border border-stoneArch-900 dark:border-stoneArch-200 flex items-center justify-center bg-white dark:bg-stoneArch-800 group-hover:border-terracotta-500 transition-colors">
+            <svg class="w-5 h-5 text-stoneArch-900 dark:text-stoneArch-50 group-hover:text-terracotta-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="12" y1="3" x2="12" y2="12" />
+              <circle cx="16.5" cy="16.5" r="2" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-xl sm:text-2xl tracking-tight leading-none">
+              Oliver’s Spaces<span class="text-terracotta-500">.</span>
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-stoneArch-700 dark:text-stoneArch-300 mt-1">
+              Architecture &amp; Spatial Form
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <button onclick="navigateTo('/')" data-route="/" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">
+            Home
+          </button>
+          <button onclick="navigateTo('/spaces')" data-route="/spaces" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">
+            Spaces &amp; Projects
+          </button>
+          <button onclick="navigateTo('/studio')" data-route="/studio" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">
+            Studio &amp; Process
+          </button>
+          <button onclick="navigateTo('/journal')" data-route="/journal" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">
+            Journal &amp; Guides
+          </button>
+          <button onclick="navigateTo('/inquire')" data-route="/inquire" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">
+            Inquire
+          </button>
+        </nav>
+
+        <!-- Actions: Theme Toggle + CTA + Mobile Menu -->
+        <div class="flex items-center gap-2.5">
+          <!-- Light/Dark Theme Toggle -->
+          <button onclick="toggleTheme()" id="theme-toggle" aria-label="Toggle Light or Dark Theme" class="p-2.5 rounded-xl border border-stoneArch-200 dark:border-stoneArch-700 bg-white dark:bg-stoneArch-800 hover:border-terracotta-500 transition-colors" title="Switch Theme">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-stoneArch-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <!-- Primary CTA Button -->
+          <button onclick="navigateTo('/inquire')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 hover:bg-terracotta-500 dark:hover:bg-terracotta-500 dark:hover:text-white text-sm font-semibold transition-all">
+            <span>Book Consultation</span>
+          </button>
+
+          <!-- Mobile Drawer Trigger -->
+          <button id="mobile-drawer-btn" onclick="toggleMobileDrawer()" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-stoneArch-200 dark:border-stoneArch-700 bg-white dark:bg-stoneArch-800">
+            <svg id="drawer-open-svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="drawer-close-svg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-stoneArch-200 dark:border-stoneArch-800 bg-stoneArch-50 dark:bg-stoneArch-900 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+      <button onclick="navigateTo('/'); toggleMobileDrawer();" data-route="/" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between">
+        <span>Home</span>
+        <span class="font-mono text-xs opacity-50">01</span>
+      </button>
+      <button onclick="navigateTo('/spaces'); toggleMobileDrawer();" data-route="/spaces" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between">
+        <span>Spaces &amp; Projects</span>
+        <span class="font-mono text-xs opacity-50">02</span>
+      </button>
+      <button onclick="navigateTo('/studio'); toggleMobileDrawer();" data-route="/studio" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between">
+        <span>Studio &amp; Process</span>
+        <span class="font-mono text-xs opacity-50">03</span>
+      </button>
+      <button onclick="navigateTo('/journal'); toggleMobileDrawer();" data-route="/journal" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between">
+        <span>Journal &amp; Guides</span>
+        <span class="font-mono text-xs opacity-50">04</span>
+      </button>
+      <button onclick="navigateTo('/inquire'); toggleMobileDrawer();" data-route="/inquire" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between">
+        <span>Inquire &amp; Book Consultation</span>
+        <span class="font-mono text-xs opacity-50">05</span>
+      </button>
+      <div class="pt-3">
+        <button onclick="navigateTo('/inquire'); toggleMobileDrawer();" class="w-full py-3.5 rounded-xl bg-terracotta-500 text-white font-semibold text-sm text-center shadow">
+          Start a Spatial Commission
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Outlet -->
+  <main id="app-outlet" class="flex-grow">
+    <!-- Rendered dynamically via hash-based router -->
+  </main>
+
+  <!-- Interactive Modal (Used for Project Blueprints & Journal Reader) -->
+  <div id="studio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-stoneArch-950/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-stoneArch-50 dark:bg-stoneArch-800 text-stoneArch-900 dark:text-stoneArch-50 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col border border-stoneArch-200 dark:border-stoneArch-700 shadow-2xl overflow-hidden page-enter">
+      <!-- Modal Top Bar -->
+      <div class="px-6 py-4 border-b border-stoneArch-200 dark:border-stoneArch-700 flex items-center justify-between bg-stoneArch-100/70 dark:bg-stoneArch-900/60">
+        <div class="flex items-center gap-3">
+          <span id="modal-tag" class="px-3 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider bg-terracotta-500/15 text-terracotta-600 dark:text-terracotta-400 font-semibold">
+            Architectural Dossier
+          </span>
+          <span id="modal-subtag" class="font-mono text-xs text-stoneArch-700 dark:text-stoneArch-300"></span>
+        </div>
+        <button onclick="closeStudioModal()" class="p-2 rounded-xl hover:bg-stoneArch-200 dark:hover:bg-stoneArch-700 transition-colors" aria-label="Close Modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <!-- Modal Body -->
+      <div id="modal-content" class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-stoneArch-200 dark:border-stoneArch-700 bg-stoneArch-100/60 dark:bg-stoneArch-900/60 flex flex-wrap items-center justify-between gap-3">
+        <span class="font-mono text-xs text-stoneArch-700 dark:text-stoneArch-300">Oliver’s Spaces &bull; oliversspaces.one</span>
+        <div class="flex items-center gap-2.5">
+          <button onclick="closeStudioModal(); navigateTo('/inquire');" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+            Commission Similar Space
+          </button>
+          <button onclick="closeStudioModal()" class="px-4 py-2 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 text-xs font-semibold hover:bg-stoneArch-200 dark:hover:bg-stoneArch-700 transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 px-5 py-3.5 rounded-2xl shadow-xl border border-stoneArch-700 dark:border-stoneArch-200 flex items-center gap-3 page-enter">
+    <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 shrink-0"></span>
+    <p id="toast-text" class="text-xs sm:text-sm font-medium"></p>
+  </div>
+
+  <!-- Editorial Architectural Footer -->
+  <footer class="border-t border-stoneArch-200 dark:border-stoneArch-800 bg-stoneArch-100/70 dark:bg-stoneArch-950 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        
+        <!-- Brand Bio -->
+        <div class="space-y-4">
+          <div class="font-serif font-bold text-2xl">
+            Oliver’s Spaces<span class="text-terracotta-500">.</span>
+          </div>
+          <p class="text-sm text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">
+            An interdisciplinary architecture and spatial design practice crafting serene residences, cross-laminated timber retreats, and acoustically tuned workspaces.
+          </p>
+          <div class="font-mono text-xs text-stoneArch-700 dark:text-stoneArch-300 pt-1">
+            oliversspaces.one &bull; Est. 2016
+          </div>
+        </div>
+
+        <!-- Sitemap -->
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-stoneArch-700 dark:text-stoneArch-300 font-semibold mb-4">Directory</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('/')" class="hover:text-terracotta-500 transition-colors">01. Home Overview</button></li>
+            <li><button onclick="navigateTo('/spaces')" class="hover:text-terracotta-500 transition-colors">02. Spaces &amp; Projects</button></li>
+            <li><button onclick="navigateTo('/studio')" class="hover:text-terracotta-500 transition-colors">03. Studio &amp; Process</button></li>
+            <li><button onclick="navigateTo('/journal')" class="hover:text-terracotta-500 transition-colors">04. Journal &amp; Guides</button></li>
+            <li><button onclick="navigateTo('/inquire')" class="hover:text-terracotta-500 transition-colors">05. Book Consultation</button></li>
+          </ul>
+        </div>
+
+        <!-- Typologies -->
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-stoneArch-700 dark:text-stoneArch-300 font-semibold mb-4">Spatial Typologies</h3>
+          <ul class="space-y-2.5 text-sm text-stoneArch-700 dark:text-stoneArch-300">
+            <li><button onclick="navigateTo('/spaces')" class="hover:text-terracotta-500 transition-colors">Bespoke Private Residences</button></li>
+            <li><button onclick="navigateTo('/spaces')" class="hover:text-terracotta-500 transition-colors">Prefabricated Modular Retreats</button></li>
+            <li><button onclick="navigateTo('/spaces')" class="hover:text-terracotta-500 transition-colors">Acoustic Workspace Studios</button></li>
+            <li><button onclick="navigateTo('/spaces')" class="hover:text-terracotta-500 transition-colors">Adaptive Heritage Reuse</button></li>
+          </ul>
+        </div>
+
+        <!-- Studio Contact -->
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-stoneArch-700 dark:text-stoneArch-300 font-semibold mb-4">Studio Practice</h3>
+          <ul class="space-y-2.5 text-sm text-stoneArch-700 dark:text-stoneArch-300">
+            <li>742 NW Flanders Loft, Suite 4B<br />Portland, OR 97209</li>
+            <li class="font-mono text-xs pt-1">studio@oliversspaces.one</li>
+            <li class="font-mono text-xs">+1 (503) 555-0148</li>
+            <li class="text-xs opacity-80 pt-1">Mon – Fri: 9:00 AM – 6:00 PM PST</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-stoneArch-200 dark:border-stoneArch-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stoneArch-700 dark:text-stoneArch-300">
+        <p>&copy; 2026 Oliver’s Spaces Architecture LLC (oliversspaces.one). All rights reserved.</p>
+        <div class="flex items-center gap-5 font-mono">
+          <button onclick="showToast('AIA & Passive House Certified Architectural Practice.')" class="hover:text-terracotta-500 transition-colors">Sustainability Charter</button>
+          <button onclick="showToast('Client blueprints & site surveys are protected under NDA.')" class="hover:text-terracotta-500 transition-colors">Client Confidentiality</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Data, Architectural SVGs & Hash Router -->
+  <script>
+    // =========================================================================
+    // 1. ARCHITECTURAL DATA STORE
+    // =========================================================================
+    const STUDIO_DATA = {
+      projects: [
+        {
+          id: 'prj-solstice',
+          code: 'OS-014',
+          category: 'Residential',
+          title: 'Solstice Courtyard House',
+          location: 'Willamette Valley, Oregon',
+          year: '2026',
+          area: '2,850 sq ft',
+          sustainability: 'Passive House Certified (LEED Platinum)',
+          materials: ['Charred Douglas Fir (Shou Sugi Ban)', 'Board-Formed Concrete', 'Lime Plaster', 'Triple-Glazed Low-E Oak Frames'],
+          summary: 'An inward-looking sanctuary organized around a cedar-shaded rain garden, balancing passive solar thermal mass with quiet monastic proportions.',
+          spatialBreakdown: [
+            { zone: '01. South Living Pavilion', size: '1,120 sq ft', note: '13-foot exposed glulam ceiling with clerestory daylighting.' },
+            { zone: '02. Acoustic Sleeping Wing', size: '980 sq ft', note: 'Separated by a glass breezeway for complete acoustic isolation.' },
+            { zone: '03. Rain-Harvest Courtyard', size: '750 sq ft', note: 'Permeable basalt pavers feeding a subterranean cistern.' }
+          ],
+          blueprintType: 'courtyard'
+        },
+        {
+          id: 'prj-nordic-pod',
+          code: 'OS-019',
+          category: 'Modular Retreats',
+          title: 'Kanso Timber Modular 04',
+          location: 'Olympic Peninsula, Washington',
+          year: '2026',
+          area: '960 sq ft',
+          sustainability: 'Net-Zero Off-Grid Solar + Cross-Laminated Timber',
+          materials: ['FSC Cross-Laminated Timber (CLT)', 'Standing-Seam Zinc Roof', 'Sheep Wool Insulation', 'Honed Basalt'],
+          summary: 'Precision-prefabricated off-site in three interlocking modules and craned onto helical piers with zero concrete foundation disturbance.',
+          spatialBreakdown: [
+            { zone: '01. Cantilevered Hearth Module', size: '420 sq ft', note: 'Floor-to-ceiling forest canopy framing with suspended wood stove.' },
+            { zone: '02. Compact Culinary & Bath Core', size: '260 sq ft', note: 'Integrated Japanese cedar soaking tub and induction galley.' },
+            { zone: '03. Elevated Loft Studio', size: '280 sq ft', note: 'Built-in birch joinery desk overlooking the coastal ridge.' }
+          ],
+          blueprintType: 'modular'
+        },
+        {
+          id: 'prj-atelier-loom',
+          code: 'OS-022',
+          category: 'Workspace Studios',
+          title: 'Atelier Loom Acoustic Sanctuary',
+          location: 'Pearl District, Portland',
+          year: '2025',
+          area: '4,400 sq ft',
+          sustainability: 'WELL Building Standard Gold (NC-25 Acoustic Rating)',
+          materials: ['Perforated White Oak Baffles', 'Recycled Denim Acoustic Felt', 'Terrazzo', 'Micro-Cement'],
+          summary: 'A tactile creative headquarters engineered for deep focus—replacing open-office noise with sculpted timber acoustic clouds and circadian lighting.',
+          spatialBreakdown: [
+            { zone: '01. Library & Deep Work Hall', size: '1,900 sq ft', note: 'Custom oak carrels with zero-glare indirect warm-dim LED coves.' },
+            { zone: '02. Sound-Isolated Listening Rooms', size: '1,100 sq ft', note: 'Double-stud decoupled walls for podcast and client workshops.' },
+            { zone: '03. Botanical Tea & Hearth Lounge', size: '1,400 sq ft', note: 'Biophilic planter partitions improving indoor air quality.' }
+          ],
+          blueprintType: 'workspace'
+        },
+        {
+          id: 'prj-kiln-loft',
+          code: 'OS-025',
+          category: 'Adaptive Reuse',
+          title: 'The Brick Kiln Foundry Loft',
+          location: 'North Waterfront, Copenhagen',
+          year: '2025',
+          area: '3,200 sq ft',
+          sustainability: '78% Embodied Carbon Saved via Structural Retention',
+          materials: ['1912 Reclaimed Harbor Brick', 'Raw Hot-Rolled Steel', 'Dinesen Douglas Fir Planks', 'Fluted Glass'],
+          summary: 'Transforming a former maritime ceramic kiln into a multi-generational residence by inserting a freestanding freestanding timber volume inside historic masonry.',
+          spatialBreakdown: [
+            { zone: '01. Double-Height Kiln Gallery', size: '1,550 sq ft', note: 'Preserved arched brick vaults with suspended steel mezzanine.' },
+            { zone: '02. Inserted Timber Sleeping Box', size: '1,050 sq ft', note: 'Reversible CLT structure touching historic walls lightly.' },
+            { zone: '03. Wintergarden Atrium', size: '600 sq ft', note: 'Thermal buffer zone regulating winter heat loss.' }
+          ],
+          blueprintType: 'reuse'
+        },
+        {
+          id: 'prj-dune-house',
+          code: 'OS-027',
+          category: 'Residential',
+          title: 'Sora Dune Horizon Villa',
+          location: 'Cannon Beach, Oregon',
+          year: '2026',
+          area: '3,450 sq ft',
+          sustainability: 'Geothermal Heat Pump + Salt-Air Durable Envelope',
+          materials: ['Weathered Western Red Cedar', 'Architectural Rammed Earth', 'Bronze Anodized Aluminum', 'Travertine'],
+          summary: 'Nestled behind coastal dunes, a low-slung horizontal pavilion anchored by thick rammed-earth walls that temper Pacific winds and store afternoon warmth.',
+          spatialBreakdown: [
+            { zone: '01. Horizon Great Room', size: '1,600 sq ft', note: '42-foot pocket glass wall opening onto sheltered cedar deck.' },
+            { zone: '02. Rammed-Earth Wine & Study', size: '650 sq ft', note: 'Naturally climate-stabilized earth walls.' },
+            { zone: '03. Primary & Guest Suites', size: '1,200 sq ft', note: 'Private framing of coastal pine groves.' }
+          ],
+          blueprintType: 'courtyard'
+        },
+        {
+          id: 'prj-cedar-micro',
+          code: 'OS-030',
+          category: 'Modular Retreats',
+          title: 'Hinterland Writer’s Pavilion',
+          location: 'Hood River, Oregon',
+          year: '2026',
+          area: '540 sq ft',
+          sustainability: 'Zero-VOC Biophilic Materials + Rainwater Filtration',
+          materials: ['Hinoki Cypress Lining', 'Blackened Steel Cladding', 'Cork Flooring', 'Linen Shoji Screens'],
+          summary: 'An ultra-compact backyard studio and guest sanctuary proving that 540 square feet can feel expansive through concealed storage and borrowed landscape views.',
+          spatialBreakdown: [
+            { zone: '01. Tatami & Reading Alcove', size: '240 sq ft', note: 'Raised platform with integrated under-floor archival drawers.' },
+            { zone: '02. Writing Desk Bay', size: '160 sq ft', note: 'Corner frameless window framing orchard views.' },
+            { zone: '03. Wet Room & Sauna', size: '140 sq ft', note: 'Aromatic Hinoki wood-lined steam shower.' }
+          ],
+          blueprintType: 'modular'
+        }
+      ],
+
+      workflowStages: [
+        {
+          step: '01',
+          title: 'Discovery, Sun Path & Site Study',
+          duration: 'Weeks 1–3',
+          desc: 'Before drawing a single wall, we map solar angles, prevailing winds, acoustic contours, and your daily rituals to anchor the architecture in its environment.'
+        },
+        {
+          step: '02',
+          title: 'Spatial Massing & Physical Modeling',
+          duration: 'Weeks 4–8',
+          desc: 'We develop tactile basswood scale models alongside 3D daylight simulations so you can experience proportions, sightlines, and shadow play firsthand.'
+        },
+        {
+          step: '03',
+          title: 'Material Craft & Engineering Detailing',
+          duration: 'Weeks 9–16',
+          desc: 'Selection of non-toxic, enduring materials—timber, lime, stone, and recycled metals—paired with structural, passive-house, and acoustic engineering.'
+        },
+        {
+          step: '04',
+          title: 'Fabrication Oversight & Turnkey Delivery',
+          duration: 'Months 5–10',
+          desc: 'Hands-on site administration or off-site modular factory precision checks, culminating in custom millwork installation and post-occupancy tuning.'
+        }
+      ],
+
+      articles: [
+        {
+          id: 'jrn-biophilic',
+          category: 'Biophilic Interiors',
+          title: 'Designing with Circadian Daylight: How Window Geometry Shapes Calm & Focus',
+          date: 'December 2026',
+          readTime: '5 min read',
+          summary: 'Why zenithal clerestories and deep wooden reveals produce tranquil, glare-free rooms that align human circadian biology.',
+          body: `
+            <p class="font-serif text-xl italic text-stoneArch-700 dark:text-stoneArch-200">“Light is not merely illumination; it is the primary structural material of an interior space.”</p>
+            <p>Conventional glass curtain walls often flood interiors with harsh overhead glare and excessive solar heat gain. At Oliver’s Spaces, we favor <strong>high clerestory bands</strong> and <strong>deep timber reveals</strong> that bounce natural light softly across lime-plastered ceilings.</p>
+            <h4 class="font-serif font-bold text-xl pt-2">Three Principles of Quiet Daylighting</h4>
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong>Bilateral Lighting:</strong> Placing openings on at least two walls eliminates harsh contrast ratios and reduces eye fatigue.</li>
+              <li><strong>Warm Spectral Reflectance:</strong> Unfinished cedar and warm mineral plasters reflect golden-hour wavelengths deeper into living zones.</li>
+              <li><strong>Seasonal Overhang Math:</strong> Calculating roof eaves to block high summer sun while welcoming low winter rays onto thermal stone floors.</li>
+            </ul>
+          `
+        },
+        {
+          id: 'jrn-acoustic',
+          category: 'Acoustic Zoning',
+          title: 'The Architecture of Silence: Acoustic Zoning for Modern Homes & Studios',
+          date: 'November 2026',
+          readTime: '6 min read',
+          summary: 'Hard minimalist surfaces create sonic fatigue. Discover how micro-perforated timber, wool felt, and spatial buffers restore serenity.',
+          body: `
+            <p>Visual minimalism fails when paired with acoustic harshness. Concrete, glass, and drywall reflect sound waves endlessly, elevating cortisol levels even in visually tidy rooms.</p>
+            <h4 class="font-serif font-bold text-xl pt-2">Spatial &amp; Material Acoustic Strategies</h4>
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong>Buffer Thresholds:</strong> Positioning storage closets, bookshelves, and circulation corridors between active kitchens and quiet bedrooms.</li>
+              <li><strong>Slatted Timber Absorbers:</strong> White oak slats backed by 2-inch recycled sheep-wool batts absorb mid-frequency speech reverberation effortlessly.</li>
+              <li><strong>Soft Underfoot Mass:</strong> Dense cork underlayments beneath wide-plank hardwood eliminate impact noise between floors.</li>
+            </ul>
+          `
+        },
+        {
+          id: 'jrn-small-footprint',
+          category: 'Small-Footprint Living',
+          title: 'Generosity in 600 Square Feet: Lessons from Japanese & Nordic Spatial Joinery',
+          date: 'October 2026',
+          readTime: '4 min read',
+          summary: 'How built-in architectural millwork, sliding screens, and borrowed exterior views make compact footprints feel remarkably spacious.',
+          body: `
+            <p>True spatial luxury has little to do with excess square footage. When every millimeter of wall thickness is choreographed as functional joinery, a 600-square-foot pavilion feels calmer and more generous than a cluttered 2,500-square-foot house.</p>
+            <p>By raising floor platforms by 14 inches, we unlock cavernous cedar-lined storage beneath living areas while creating natural seating steps and tactile transitions between zones.</p>
+          `
+        },
+        {
+          id: 'jrn-timber',
+          category: 'Sustainable Timber',
+          title: 'Mass Timber & Lime Plaster: Building Low-Carbon Homes That Breathe',
+          date: 'September 2026',
+          readTime: '5 min read',
+          summary: 'Replacing high-emission Portland cement and synthetic drywall with carbon-sequestering CLT and humidity-regulating mineral finishes.',
+          body: `
+            <p>Every cubic meter of Cross-Laminated Timber (CLT) sequesters roughly one metric ton of atmospheric CO2 while accelerating on-site assembly by up to 40%.</p>
+            <p>Paired with vapor-permeable <strong>natural hydraulic lime plaster</strong>, timber structures passively buffer indoor relative humidity between 45% and 55%—preventing mold and creating noticeably fresher indoor air.</p>
+          `
+        }
+      ],
+
+      testimonials: [
+        {
+          client: 'Henrik & Clara Lindqvist',
+          project: 'Solstice Courtyard House',
+          quote: 'Oliver and his team transformed how our family experiences time at home. Morning light moves across the lime walls like a sundial, and the acoustic calm is extraordinary.'
+        },
+        {
+          client: 'Marcus Vance',
+          project: 'Atelier Loom Workspace',
+          quote: 'Our team’s focus and creative energy shifted overnight after moving into the space Oliver designed. Every detail—from the oak baffles to the concealed joinery—feels intentional.'
+        },
+        {
+          client: 'Dr. Mei-Ling Chen',
+          project: 'Kanso Timber Modular 04',
+          quote: 'Having our modular retreat fabricated off-site and installed in three days without harming a single old-growth tree on our land was seamless from first sketch to final key.'
+        }
+      ],
+
+      faqs: [
+        {
+          q: 'Do you take on both ground-up architecture and interior spatial renovations?',
+          a: 'Yes. Roughly half of our studio commissions are ground-up residences and prefabricated modular retreats, while the other half are comprehensive interior architectural transformations, acoustic workspace build-outs, and adaptive heritage conversions.'
+        },
+        {
+          q: 'How does your modular retreat fabrication and delivery process work?',
+          a: 'For our Kanso Modular series, structural CLT modules are precision-built indoors by our partner timber fabricators while site helical piers and utility hookups are prepared simultaneously—cutting total project timelines by 40% to 50%.'
+        },
+        {
+          q: 'Can we collaborate with Oliver’s Spaces if our site is outside Oregon?',
+          a: 'Absolutely. We regularly lead residential and workspace commissions across North America, Europe, and Japan, partnering with trusted local structural engineers and general contractors for regional permitting and site execution.'
+        },
+        {
+          q: 'What are typical project budgets and consultation fees?',
+          a: 'Initial 45-minute spatial feasibility consultations are complimentary for qualified commissions. Full interior architectural transformations typically begin at $120K in construction value, while bespoke residences and turnkey modular builds range from $350K to $2.5M+.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. INLINE SVG ARCHITECTURAL ILLUSTRATIONS
+    // =========================================================================
+    function getBlueprintSVG(type) {
+      if (type === 'modular') {
+        return `
+          <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" stroke="currentColor" stroke-width="1.3">
+            <!-- Isometric Modular Timber Pavilion Line Art -->
+            <polygon points="60,145 210,75 360,145 210,215" class="text-terracotta-500/20 fill-current" />
+            <polygon points="60,145 210,75 360,145 210,215" />
+            <polyline points="60,145 60,95 210,25 360,95 360,145" />
+            <line x1="210" y1="25" x2="210" y2="75" />
+            <line x1="210" y1="165" x2="210" y2="215" />
+            <polyline points="60,95 210,165 360,95" />
+            <!-- Clerestory mullions -->
+            <line x1="110" y1="118" x2="110" y2="168" stroke-dasharray="3 3" />
+            <line x1="160" y1="142" x2="160" y2="192" stroke-dasharray="3 3" />
+            <line x1="260" y1="142" x2="260" y2="192" stroke-dasharray="3 3" />
+            <line x1="310" y1="118" x2="310" y2="168" stroke-dasharray="3 3" />
+            <!-- Dimension lines -->
+            <line x1="45" y1="95" x2="45" y2="145" stroke-opacity="0.5" />
+            <text x="16" y="123" font-size="9" font-family="monospace" fill="currentColor" stroke="none" opacity="0.7">3.6M</text>
+          </svg>
+        `;
+      }
+      if (type === 'workspace') {
+        return `
+          <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" stroke="currentColor" stroke-width="1.3">
+            <!-- Acoustic Baffle & Plan View -->
+            <rect x="45" y="35" width="330" height="170" rx="4" />
+            <line x1="175" y1="35" x2="175" y2="205" />
+            <line x1="285" y1="35" x2="285" y2="135" />
+            <line x1="175" y1="135" x2="375" y2="135" />
+            <!-- Acoustic ceiling fins -->
+            <line x1="65" y1="55" x2="155" y2="55" stroke-width="2" class="text-terracotta-500" />
+            <line x1="65" y1="75" x2="155" y2="75" stroke-width="2" class="text-terracotta-500" />
+            <line x1="65" y1="95" x2="155" y2="95" stroke-width="2" class="text-terracotta-500" />
+            <line x1="65" y1="115" x2="155" y2="115" stroke-width="2" class="text-terracotta-500" />
+            <!-- Door swing arcs -->
+            <path d="M175,165 A25,25 0 0,1 200,190" stroke-dasharray="3 2" />
+            <circle cx="330" cy="85" r="22" stroke-opacity="0.6" />
+            <text x="65" y="185" font-size="9" font-family="monospace" fill="currentColor" stroke="none" opacity="0.7">NC-25 ACOUSTIC ZONE</text>
+          </svg>
+        `;
+      }
+      if (type === 'reuse') {
+        return `
+          <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" stroke="currentColor" stroke-width="1.3">
+            <!-- Arched Heritage Masonry + Inserted CLT Box -->
+            <path d="M65,205 L65,105 A145,75 0 0,1 355,105 L355,205 Z" stroke-width="1.8" />
+            <rect x="115" y="115" width="190" height="90" class="text-terracotta-500/15 fill-current" />
+            <rect x="115" y="115" width="190" height="90" class="text-terracotta-500" />
+            <line x1="210" y1="115" x2="210" y2="205" />
+            <line x1="115" y1="160" x2="305" y2="160" />
+            <text x="148" y="102" font-size="9" font-family="monospace" fill="currentColor" stroke="none" opacity="0.75">CLT INSERTION IN 1912 MASONRY</text>
+          </svg>
+        `;
+      }
+      // Default: Courtyard Floorplan
+      return `
+        <svg class="w-full h-full" viewBox="0 0 420 240" fill="none" stroke="currentColor" stroke-width="1.3">
+          <!-- Courtyard House Architectural Plan -->
+          <rect x="40" y="30" width="340" height="180" />
+          <rect x="145" y="75" width="130" height="90" class="text-sage-500/20 fill-current" />
+          <rect x="145" y="75" width="130" height="90" stroke-dasharray="4 3" />
+          <!-- Courtyard Botanical Tree Symbol -->
+          <circle cx="210" cy="120" r="24" class="text-sage-500" />
+          <circle cx="210" cy="120" r="8" class="text-terracotta-500" />
+          <!-- Interior Partitions -->
+          <line x1="145" y1="30" x2="145" y2="75" />
+          <line x1="275" y1="165" x2="275" y2="210" />
+          <line x1="40" y1="120" x2="95" y2="120" />
+          <text x="166" y="156" font-size="8.5" font-family="monospace" fill="currentColor" stroke="none" opacity="0.75">RAIN COURTYARD</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. PAGE RENDERERS (5 COMPLETE PAGES)
+    // =========================================================================
+
+    function renderHomePage() {
+      return `
+        <div class="page-enter">
+          <!-- EDITORIAL HERO -->
+          <section class="relative drafting-grid border-b border-stoneArch-200 dark:border-stoneArch-800 pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Editorial Headline -->
+                <div class="lg:col-span-7 space-y-7">
+                  <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-stoneArch-300 dark:border-stoneArch-700 bg-white/80 dark:bg-stoneArch-800/80 font-mono text-xs text-stoneArch-700 dark:text-stoneArch-300">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                    <span>BESPOKE ARCHITECTURE &amp; MODULAR LIVING STUDIO</span>
+                  </div>
+
+                  <h1 class="font-serif font-semibold text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight">
+                    Thoughtful Architecture &amp; <span class="italic text-terracotta-500">Modular Living</span> Spaces.
+                  </h1>
+
+                  <p class="text-base sm:text-lg text-stoneArch-700 dark:text-stoneArch-300 max-w-2xl leading-relaxed">
+                    At <strong>Oliver’s Spaces</strong>, we design serene residences, cross-laminated timber retreats, and acoustically tuned workspaces shaped by natural daylight, tactile materials, and enduring craft.
+                  </p>
+
+                  <!-- CTAs -->
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+                    <button onclick="navigateTo('/spaces')" class="px-7 py-4 rounded-2xl bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 hover:bg-terracotta-500 dark:hover:bg-terracotta-500 dark:hover:text-white font-semibold text-sm sm:text-base transition-all shadow-editorial">
+                      Explore Selected Spaces &rarr;
+                    </button>
+                    <button onclick="navigateTo('/inquire')" class="px-7 py-4 rounded-2xl border border-stoneArch-300 dark:border-stoneArch-700 bg-white/80 dark:bg-stoneArch-800/80 hover:border-terracotta-500 font-semibold text-sm sm:text-base transition-all">
+                      Book Spatial Consultation
+                    </button>
+                  </div>
+
+                  <!-- Key Studio Metrics -->
+                  <div class="grid grid-cols-3 gap-6 pt-8 border-t border-stoneArch-200 dark:border-stoneArch-800">
+                    <div>
+                      <div class="font-serif font-bold text-3xl sm:text-4xl">64+</div>
+                      <div class="font-mono text-[11px] uppercase tracking-wider text-stoneArch-700 dark:text-stoneArch-300 mt-1">Built Spaces</div>
+                    </div>
+                    <div>
+                      <div class="font-serif font-bold text-3xl sm:text-4xl text-terracotta-500">100%</div>
+                      <div class="font-mono text-[11px] uppercase tracking-wider text-stoneArch-700 dark:text-stoneArch-300 mt-1">Low-VOC &amp; FSC Timber</div>
+                    </div>
+                    <div>
+                      <div class="font-serif font-bold text-3xl sm:text-4xl">14</div>
+                      <div class="font-mono text-[11px] uppercase tracking-wider text-stoneArch-700 dark:text-stoneArch-300 mt-1">Design Awards</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Interactive Architectural Elevation Card -->
+                <div class="lg:col-span-5">
+                  <div class="bg-white dark:bg-stoneArch-800 rounded-3xl p-6 sm:p-8 border border-stoneArch-200 dark:border-stoneArch-700 shadow-editorial">
+                    <div class="flex items-center justify-between font-mono text-[11px] text-stoneArch-700 dark:text-stoneArch-300 pb-4 border-b border-stoneArch-200 dark:border-stoneArch-700">
+                      <span>PLATE 01 // SOLSTICE PAVILION</span>
+                      <span>SCALE 1:50</span>
+                    </div>
+
+                    <!-- Architectural SVG Line Elevation -->
+                    <div class="my-6 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900 border border-stoneArch-200 dark:border-stoneArch-700 p-5">
+                      <svg class="w-full h-52 text-stoneArch-900 dark:text-stoneArch-100" viewBox="0 0 400 210" fill="none" stroke="currentColor" stroke-width="1.3">
+                        <!-- Sun Path Arc -->
+                        <path d="M40,145 A160,120 0 0,1 360,145" stroke-dasharray="4 4" class="text-terracotta-500" />
+                        <circle cx="295" cy="58" r="10" class="text-terracotta-500 fill-terracotta-500/20" />
+                        <!-- Ground Datum Line -->
+                        <line x1="20" y1="175" x2="380" y2="175" stroke-width="1.8" />
+                        <!-- Cantilevered Timber Roof -->
+                        <rect x="45" y="92" width="310" height="10" class="fill-stoneArch-900 dark:fill-stoneArch-200" />
+                        <!-- Structural Columns & Glazing -->
+                        <line x1="75" y1="102" x2="75" y2="175" stroke-width="1.6" />
+                        <line x1="165" y1="102" x2="165" y2="175" stroke-width="1.6" />
+                        <line x1="255" y1="102" x2="255" y2="175" stroke-width="1.6" />
+                        <line x1="330" y1="102" x2="330" y2="175" stroke-width="1.6" />
+                        <!-- Rammed Earth Mass Wall -->
+                        <rect x="165" y="102" width="90" height="73" class="text-terracotta-500/15 fill-current" />
+                        <line x1="165" y1="120" x2="255" y2="120" stroke-opacity="0.4" />
+                        <line x1="165" y1="138" x2="255" y2="138" stroke-opacity="0.4" />
+                        <line x1="165" y1="156" x2="255" y2="156" stroke-opacity="0.4" />
+                        <!-- Botanical Silhouette -->
+                        <circle cx="352" cy="146" r="16" class="text-sage-500" />
+                        <line x1="352" y1="146" x2="352" y2="175" class="text-sage-500" />
+                        <text x="45" y="195" font-size="9" font-family="monospace" fill="currentColor" stroke="none" opacity="0.7">PASSIVE SOLAR OVERHANG // 38° WINTER AZIMUTH</text>
+                      </svg>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4">
+                      <div>
+                        <div class="font-serif font-bold text-xl">Material Honesty &amp; Light</div>
+                        <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 mt-1">
+                          Douglas fir, lime plaster, and passive thermal mass.
+                        </p>
+                      </div>
+                      <button onclick="navigateTo('/studio')" class="px-4 py-2.5 rounded-xl bg-stoneArch-100 dark:bg-stoneArch-700 hover:bg-terracotta-500 hover:text-white font-mono text-xs font-medium transition-colors shrink-0">
+                        Our Process
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- FEATURED SPACES PREVIEW -->
+          <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Selected Works</span>
+                <h2 class="font-serif font-semibold text-3xl sm:text-5xl mt-1">Curated Spatial Commissions</h2>
+              </div>
+              <button onclick="navigateTo('/spaces')" class="font-mono text-xs uppercase tracking-wider font-semibold text-stoneArch-900 dark:text-stoneArch-100 hover:text-terracotta-500 transition-colors inline-flex items-center gap-2">
+                <span>View Complete Archive (06)</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+              ${STUDIO_DATA.projects.slice(0, 3).map(prj => `
+                <article class="group bg-white dark:bg-stoneArch-800 rounded-3xl border border-stoneArch-200 dark:border-stoneArch-700 overflow-hidden shadow-card-subtle hover:shadow-editorial transition-all flex flex-col justify-between">
+                  <div>
+                    <!-- Blueprint Preview Banner -->
+                    <div class="h-48 bg-stoneArch-100 dark:bg-stoneArch-900/90 border-b border-stoneArch-200 dark:border-stoneArch-700 p-4 text-stoneArch-800 dark:text-stoneArch-200 group-hover:text-terracotta-500 transition-colors">
+                      ${getBlueprintSVG(prj.blueprintType)}
+                    </div>
+                    <div class="p-6">
+                      <div class="flex items-center justify-between font-mono text-[11px] text-stoneArch-700 dark:text-stoneArch-300 mb-2">
+                        <span>${prj.code} &bull; ${prj.category}</span>
+                        <span>${prj.area}</span>
+                      </div>
+                      <h3 class="font-serif font-bold text-2xl mb-2 group-hover:text-terracotta-500 transition-colors">${prj.title}</h3>
+                      <p class="text-sm text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">${prj.summary}</p>
+                    </div>
+                  </div>
+                  <div class="px-6 py-4 border-t border-stoneArch-200 dark:border-stoneArch-700 flex items-center justify-between">
+                    <span class="font-mono text-xs text-stoneArch-700 dark:text-stoneArch-300">${prj.location}</span>
+                    <button onclick="openProjectModal('${prj.id}')" class="text-xs font-semibold text-terracotta-500 hover:underline">
+                      Inspect Dossier &rarr;
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- SPATIAL PHILOSOPHY BANNER -->
+          <section class="py-16 border-y border-stoneArch-200 dark:border-stoneArch-800 bg-stoneArch-100/70 dark:bg-stoneArch-950/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                  <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Spatial Philosophy</span>
+                  <h2 class="font-serif font-semibold text-3xl sm:text-5xl leading-tight">
+                    Architecture Should Quiet the Mind, Not Compete With It.
+                  </h2>
+                  <p class="text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">
+                    Founded by principal architect Oliver Bennett, our studio bridges Nordic timber craft with Japanese spatial restraint. Every floorplan is choreographed around natural ventilation, acoustic stillness, and materials that age with grace.
+                  </p>
+                  <div class="pt-2">
+                    <button onclick="navigateTo('/studio')" class="px-6 py-3.5 rounded-xl bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 hover:bg-terracotta-500 dark:hover:bg-terracotta-500 dark:hover:text-white text-sm font-semibold transition-colors">
+                      Discover Our 4-Stage Workflow
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-6 rounded-2xl bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-mono text-xs text-terracotta-500 mb-2">01 // DAYLIGHT</div>
+                    <h3 class="font-serif font-bold text-xl mb-1.5">Circadian Openings</h3>
+                    <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">Clerestories and deep window reveals sculpt soft, glare-free light across every hour of the day.</p>
+                  </div>
+                  <div class="p-6 rounded-2xl bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-mono text-xs text-terracotta-500 mb-2">02 // ACOUSTICS</div>
+                    <h3 class="font-serif font-bold text-xl mb-1.5">Tuned Stillness</h3>
+                    <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">Micro-perforated oak ceilings and sheep-wool insulation absorb reverberation naturally.</p>
+                  </div>
+                  <div class="p-6 rounded-2xl bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-mono text-xs text-terracotta-500 mb-2">03 // MODULARITY</div>
+                    <h3 class="font-serif font-bold text-xl mb-1.5">Low-Impact Sites</h3>
+                    <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">Off-site CLT precision fabrication preserves existing tree roots and natural topography.</p>
+                  </div>
+                  <div class="p-6 rounded-2xl bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-mono text-xs text-terracotta-500 mb-2">04 // LONGEVITY</div>
+                    <h3 class="font-serif font-bold text-xl mb-1.5">Living Patina</h3>
+                    <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">Lime plaster, charred cedar, and raw brass grow richer over decades without synthetic coatings.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CLIENT TESTIMONIALS -->
+          <section class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+              <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Client Reflections</span>
+              <h2 class="font-serif font-semibold text-3xl sm:text-4xl mt-1">Life Inside Oliver’s Spaces</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${STUDIO_DATA.testimonials.map(t => `
+                <div class="p-7 rounded-3xl bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700 flex flex-col justify-between">
+                  <p class="font-serif italic text-xl leading-relaxed mb-6">“${t.quote}”</p>
+                  <div class="pt-4 border-t border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-semibold text-sm">${t.client}</div>
+                    <div class="font-mono text-xs text-terracotta-500 mt-0.5">${t.project}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- CONSULTATION CTA BANNER -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-stoneArch-900 dark:bg-stoneArch-800 text-stoneArch-50 p-8 sm:p-12 border border-stoneArch-700 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+              <div class="space-y-2.5 max-w-2xl">
+                <span class="font-mono text-xs uppercase tracking-widest text-terracotta-400">2027 Commission Schedule</span>
+                <h2 class="font-serif font-semibold text-3xl sm:text-4xl">Have a Site, Floorplan, or Vision in Mind?</h2>
+                <p class="text-sm sm:text-base text-stoneArch-300">
+                  Schedule a 45-minute introductory spatial consultation with Oliver Bennett—available in-person at our Portland loft or via live virtual walkthrough.
+                </p>
+              </div>
+              <button onclick="navigateTo('/inquire')" class="px-7 py-4 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm sm:text-base shrink-0 transition-colors shadow-lg">
+                Request Consultation &rarr;
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSpacesPage(activeFilter = 'All') {
+      const categories = ['All', 'Residential', 'Modular Retreats', 'Workspace Studios', 'Adaptive Reuse'];
+      const filtered = activeFilter === 'All'
+        ? STUDIO_DATA.projects
+        : STUDIO_DATA.projects.filter(p => p.category === activeFilter);
+
+      return `
+        <div class="page-enter">
+          <!-- Header -->
+          <section class="border-b border-stoneArch-200 dark:border-stoneArch-800 py-12 lg:py-16 drafting-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Architectural Archive</span>
+              <h1 class="font-serif font-semibold text-4xl sm:text-6xl mt-2">Spaces &amp; Built Projects</h1>
+              <p class="text-stoneArch-700 dark:text-stoneArch-300 text-base sm:text-lg max-w-2xl mt-4">
+                Filter our completed residential commissions, off-grid CLT modular retreats, acoustic creative studios, and heritage adaptive reuse works.
+              </p>
+
+              <!-- Filter Bar -->
+              <div class="flex flex-wrap gap-2 pt-8">
+                ${categories.map(cat => `
+                  <button onclick="filterSpaces('${cat}')" class="px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all ${
+                    activeFilter === cat
+                      ? 'bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 font-semibold shadow-sm'
+                      : 'bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700 hover:border-terracotta-500'
+                  }">
+                    ${cat}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Projects Grid -->
+          <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              ${filtered.map(prj => `
+                <article class="group bg-white dark:bg-stoneArch-800 rounded-3xl border border-stoneArch-200 dark:border-stoneArch-700 overflow-hidden shadow-card-subtle hover:shadow-editorial transition-all flex flex-col justify-between">
+                  <div>
+                    <div class="h-52 bg-stoneArch-100 dark:bg-stoneArch-900 border-b border-stoneArch-200 dark:border-stoneArch-700 p-4 text-stoneArch-800 dark:text-stoneArch-200 group-hover:text-terracotta-500 transition-colors relative">
+                      <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 dark:bg-stoneArch-800/90 font-mono text-[10px] font-semibold">
+                        ${prj.code}
+                      </span>
+                      <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-white/90 dark:bg-stoneArch-800/90 font-mono text-[10px]">
+                        ${prj.year}
+                      </span>
+                      ${getBlueprintSVG(prj.blueprintType)}
+                    </div>
+                    <div class="p-6">
+                      <div class="font-mono text-xs text-terracotta-500 font-semibold mb-1">${prj.category} &bull; ${prj.area}</div>
+                      <h2 class="font-serif font-bold text-2xl mb-2">${prj.title}</h2>
+                      <p class="text-sm text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed mb-4">${prj.summary}</p>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${prj.materials.slice(0, 2).map(m => `
+                          <span class="px-2.5 py-1 rounded-lg bg-stoneArch-100 dark:bg-stoneArch-700/70 font-mono text-[11px]">${m}</span>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="px-6 py-4 border-t border-stoneArch-200 dark:border-stoneArch-700 flex items-center justify-between">
+                    <span class="font-mono text-xs text-stoneArch-700 dark:text-stoneArch-300">${prj.location}</span>
+                    <button onclick="openProjectModal('${prj.id}')" class="px-3.5 py-2 rounded-xl bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 hover:bg-terracotta-500 dark:hover:bg-terracotta-500 dark:hover:text-white text-xs font-semibold transition-colors">
+                      View Blueprint
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderStudioPage() {
+      return `
+        <div class="page-enter">
+          <!-- Header -->
+          <section class="border-b border-stoneArch-200 dark:border-stoneArch-800 py-12 lg:py-16 drafting-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Practice &amp; Methodology</span>
+              <h1 class="font-serif font-semibold text-4xl sm:text-6xl mt-2">The Studio &amp; Architectural Process</h1>
+              <p class="text-stoneArch-700 dark:text-stoneArch-300 text-base sm:text-lg max-w-2xl mt-4">
+                How Oliver’s Spaces guides each commission from initial solar site surveys and physical scale models through low-carbon construction.
+              </p>
+            </div>
+          </section>
+
+          <!-- Studio Story & Principal Profile -->
+          <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div class="lg:col-span-7 bg-white dark:bg-stoneArch-800 rounded-3xl p-7 sm:p-10 border border-stoneArch-200 dark:border-stoneArch-700 space-y-5">
+                <span class="font-mono text-xs text-terracotta-500 uppercase tracking-wider">Principal Architect</span>
+                <h2 class="font-serif font-bold text-3xl">Oliver Bennett, AIA, M.Arch</h2>
+                <p class="text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">
+                  After practicing residential and timber architecture in Copenhagen and Kyoto, Oliver Bennett founded <strong>Oliver’s Spaces</strong> in 2016 with a singular conviction: modern buildings should nourish human nervous systems while leaving the lightest possible ecological footprint.
+                </p>
+                <p class="text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">
+                  Our multidisciplinary team of twelve architects, interior joiners, and passive-house engineers works deliberately on a limited number of commissions each year—ensuring direct principal involvement from initial site walk to custom furniture installation.
+                </p>
+
+                <!-- Sustainability Benchmarks -->
+                <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="p-4 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900 border border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-mono text-xs text-sage-600 dark:text-emerald-400 font-bold">PASSIVE HOUSE</div>
+                    <div class="font-serif font-bold text-lg mt-1">80% Less Energy</div>
+                    <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 mt-1">Airtight envelopes &amp; heat-recovery ventilation.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900 border border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-mono text-xs text-sage-600 dark:text-emerald-400 font-bold">RED-LIST FREE</div>
+                    <div class="font-serif font-bold text-lg mt-1">Zero-VOC Air</div>
+                    <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 mt-1">Mineral lime plasters, natural oils &amp; solid timber.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900 border border-stoneArch-200 dark:border-stoneArch-700">
+                    <div class="font-mono text-xs text-sage-600 dark:text-emerald-400 font-bold">MASS TIMBER</div>
+                    <div class="font-serif font-bold text-lg mt-1">Carbon Negative</div>
+                    <p class="text-xs text-stoneArch-700 dark:text-stoneArch-300 mt-1">100% FSC-certified regional Douglas fir &amp; cedar.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-Stage Architectural Workflow -->
+              <div class="lg:col-span-5 bg-white dark:bg-stoneArch-800 rounded-3xl p-7 sm:p-8 border border-stoneArch-200 dark:border-stoneArch-700">
+                <h2 class="font-serif font-bold text-2xl mb-6">4-Stage Architectural Workflow</h2>
+                <div class="space-y-6 border-l-2 border-terracotta-500/40 pl-6 ml-2">
+                  ${STUDIO_DATA.workflowStages.map(stage => `
+                    <div class="relative">
+                      <span class="w-3.5 h-3.5 rounded-full bg-terracotta-500 absolute -left-[31px] top-1.5 ring-4 ring-white dark:ring-stoneArch-800"></span>
+                      <div class="flex items-center justify-between font-mono text-xs text-terracotta-500 font-semibold">
+                        <span>PHASE ${stage.step}</span>
+                        <span>${stage.duration}</span>
+                      </div>
+                      <h3 class="font-serif font-bold text-xl mt-0.5">${stage.title}</h3>
+                      <p class="text-xs sm:text-sm text-stoneArch-700 dark:text-stoneArch-300 mt-1 leading-relaxed">${stage.desc}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive FAQ Accordion -->
+            <div class="mt-14 max-w-4xl mx-auto bg-white dark:bg-stoneArch-800 rounded-3xl p-7 sm:p-10 border border-stoneArch-200 dark:border-stoneArch-700">
+              <div class="mb-8">
+                <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Commissioning Details</span>
+                <h2 class="font-serif font-bold text-3xl mt-1">Frequently Asked Questions</h2>
+              </div>
+              <div class="space-y-3.5">
+                ${STUDIO_DATA.faqs.map((faq, idx) => `
+                  <div class="rounded-2xl border border-stoneArch-200 dark:border-stoneArch-700 overflow-hidden">
+                    <button onclick="toggleFaqItem(${idx})" class="w-full px-6 py-4 text-left bg-stoneArch-50 dark:bg-stoneArch-900/60 hover:bg-stoneArch-100 dark:hover:bg-stoneArch-700/50 flex items-center justify-between gap-4 transition-colors">
+                      <span class="font-semibold text-sm sm:text-base">${faq.q}</span>
+                      <span id="faq-plus-${idx}" class="font-mono text-lg text-terracotta-500 transition-transform">+</span>
+                    </button>
+                    <div id="faq-panel-${idx}" class="hidden px-6 py-4 text-sm text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed border-t border-stoneArch-200 dark:border-stoneArch-700">
+                      ${faq.a}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderJournalPage(selectedCat = 'All') {
+      const cats = ['All', 'Biophilic Interiors', 'Acoustic Zoning', 'Small-Footprint Living', 'Sustainable Timber'];
+      const articles = selectedCat === 'All'
+        ? STUDIO_DATA.articles
+        : STUDIO_DATA.articles.filter(a => a.category === selectedCat);
+
+      return `
+        <div class="page-enter">
+          <!-- Header -->
+          <section class="border-b border-stoneArch-200 dark:border-stoneArch-800 py-12 lg:py-16 drafting-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Spatial Notes &amp; Field Guides</span>
+              <h1 class="font-serif font-semibold text-4xl sm:text-6xl mt-2">Journal &amp; Design Guides</h1>
+              <p class="text-stoneArch-700 dark:text-stoneArch-300 text-base sm:text-lg max-w-2xl mt-4">
+                Essays on daylighting, acoustic calm, small-footprint joinery, and low-carbon timber craft—plus a downloadable pre-project planning checklist.
+              </p>
+
+              <!-- Filter Pills -->
+              <div class="flex flex-wrap gap-2 pt-8">
+                ${cats.map(c => `
+                  <button onclick="filterJournal('${c}')" class="px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all ${
+                    selectedCat === c
+                      ? 'bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 font-semibold'
+                      : 'bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700 hover:border-terracotta-500'
+                  }">
+                    ${c}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Articles Grid -->
+          <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+              ${articles.map(art => `
+                <article class="bg-white dark:bg-stoneArch-800 rounded-3xl p-7 border border-stoneArch-200 dark:border-stoneArch-700 shadow-card-subtle flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between font-mono text-xs text-stoneArch-700 dark:text-stoneArch-300 mb-3">
+                      <span class="text-terracotta-500 font-semibold">${art.category}</span>
+                      <span>${art.date} &bull; ${art.readTime}</span>
+                    </div>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl leading-snug mb-3">${art.title}</h2>
+                    <p class="text-sm text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed mb-6">${art.summary}</p>
+                  </div>
+                  <div class="pt-4 border-t border-stoneArch-200 dark:border-stoneArch-700 flex items-center justify-between">
+                    <span class="font-mono text-xs opacity-75">By Oliver Bennett, AIA</span>
+                    <button onclick="openJournalModal('${art.id}')" class="text-xs font-semibold text-terracotta-500 hover:underline">
+                      Read Essay &rarr;
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+
+            <!-- Interactive Spatial Planning Checklist Card -->
+            <div class="mt-16 rounded-3xl bg-white dark:bg-stoneArch-800 border border-stoneArch-200 dark:border-stoneArch-700 p-7 sm:p-10 shadow-editorial">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-stoneArch-200 dark:border-stoneArch-700">
+                <div>
+                  <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Client Field Toolkit</span>
+                  <h2 class="font-serif font-bold text-3xl mt-1">Pre-Commission Spatial Planning Checklist</h2>
+                  <p class="text-sm text-stoneArch-700 dark:text-stoneArch-300 mt-1">
+                    Prepare your site notes, solar orientation, and functional brief before your introductory studio consultation.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0">
+                  <button onclick="copySpatialChecklist()" class="px-4 py-3 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 hover:border-terracotta-500 font-mono text-xs font-semibold transition-colors">
+                    Copy to Clipboard
+                  </button>
+                  <button onclick="downloadChecklistTxt()" class="px-5 py-3 rounded-xl bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 hover:bg-terracotta-500 dark:hover:bg-terracotta-500 dark:hover:text-white font-mono text-xs font-semibold transition-colors">
+                    Download .TXT Checklist
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 text-sm">
+                <div class="p-4 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900/70 border border-stoneArch-200 dark:border-stoneArch-700">
+                  <span class="font-mono text-xs text-terracotta-500 font-bold">01. SITE &amp; SOLAR ORIENTATION</span>
+                  <p class="mt-1 text-stoneArch-700 dark:text-stoneArch-300">Gather parcel survey, tree canopy positions, prevailing wind direction, and south-facing daylight views.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900/70 border border-stoneArch-200 dark:border-stoneArch-700">
+                  <span class="font-mono text-xs text-terracotta-500 font-bold">02. DAILY RITUAL MAPPING</span>
+                  <p class="mt-1 text-stoneArch-700 dark:text-stoneArch-300">List quiet focus zones, acoustic privacy needs, gathering areas, and morning vs. evening routines.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900/70 border border-stoneArch-200 dark:border-stoneArch-700">
+                  <span class="font-mono text-xs text-terracotta-500 font-bold">03. MATERIAL &amp; TACTILE PALETTE</span>
+                  <p class="mt-1 text-stoneArch-700 dark:text-stoneArch-300">Note preferred timber species, stone textures, indoor air sensitivities, and low-maintenance finishes.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900/70 border border-stoneArch-200 dark:border-stoneArch-700">
+                  <span class="font-mono text-xs text-terracotta-500 font-bold">04. TARGET TIMELINE &amp; BUDGET BAND</span>
+                  <p class="mt-1 text-stoneArch-700 dark:text-stoneArch-300">Define desired move-in season and overall construction investment range for realistic massing.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderInquirePage() {
+      const preselectedTypology = window.__selectedTypology || 'Bespoke Private Residence';
+      return `
+        <div class="page-enter">
+          <!-- Header -->
+          <section class="border-b border-stoneArch-200 dark:border-stoneArch-800 py-12 lg:py-16 drafting-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">New Commissions &amp; Consultations</span>
+              <h1 class="font-serif font-semibold text-4xl sm:text-6xl mt-2">Inquire &amp; Book Consultation</h1>
+              <p class="text-stoneArch-700 dark:text-stoneArch-300 text-base sm:text-lg max-w-2xl mt-4">
+                Share your site location, spatial typology, and timeline to schedule an introductory consultation with Oliver Bennett.
+              </p>
+            </div>
+          </section>
+
+          <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              
+              <!-- Left 7 Cols: Interactive Project Inquiry Form -->
+              <div class="lg:col-span-7">
+                <div class="bg-white dark:bg-stoneArch-800 rounded-3xl p-7 sm:p-10 border border-stoneArch-200 dark:border-stoneArch-700 shadow-editorial">
+                  <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-6">
+                    <!-- Meeting Format -->
+                    <div>
+                      <label class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2.5">01. Consultation Format</label>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                          <input type="radio" name="meetingMode" value="In-Person Portland Loft Studio" checked class="peer sr-only" />
+                          <div class="p-4 rounded-2xl border-2 border-stoneArch-200 dark:border-stoneArch-700 peer-checked:border-terracotta-500 peer-checked:bg-terracotta-500/5 transition-all">
+                            <div class="font-semibold text-sm">In-Person Studio Loft</div>
+                            <div class="font-mono text-[11px] text-stoneArch-700 dark:text-stoneArch-300 mt-0.5">742 NW Flanders, Portland</div>
+                          </div>
+                        </label>
+                        <label class="cursor-pointer">
+                          <input type="radio" name="meetingMode" value="Virtual 3D Walkthrough & Video" class="peer sr-only" />
+                          <div class="p-4 rounded-2xl border-2 border-stoneArch-200 dark:border-stoneArch-700 peer-checked:border-terracotta-500 peer-checked:bg-terracotta-500/5 transition-all">
+                            <div class="font-semibold text-sm">Virtual Video Walkthrough</div>
+                            <div class="font-mono text-[11px] text-stoneArch-700 dark:text-stoneArch-300 mt-0.5">Global Screen-Share Session</div>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Typology & Area -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label for="project-type" class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2">02. Spatial Typology</label>
+                        <select id="project-type" name="projectType" class="w-full px-4 py-3.5 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 bg-stoneArch-50 dark:bg-stoneArch-900 text-sm focus:outline-none focus:border-terracotta-500">
+                          <option value="Bespoke Private Residence" ${preselectedTypology === 'Bespoke Private Residence' ? 'selected' : ''}>Bespoke Private Residence</option>
+                          <option value="Kanso Prefab Modular Retreat" ${preselectedTypology === 'Kanso Prefab Modular Retreat' ? 'selected' : ''}>Kanso Prefab Modular Retreat</option>
+                          <option value="Acoustic Workspace Studio" ${preselectedTypology === 'Acoustic Workspace Studio' ? 'selected' : ''}>Acoustic Workspace Studio</option>
+                          <option value="Adaptive Heritage Reuse" ${preselectedTypology === 'Adaptive Heritage Reuse' ? 'selected' : ''}>Adaptive Heritage Reuse</option>
+                          <option value="Interior Architectural Transformation" ${preselectedTypology === 'Interior Architectural Transformation' ? 'selected' : ''}>Interior Spatial Transformation</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label for="budget-band" class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2">Estimated Area / Budget</label>
+                        <select id="budget-band" name="budgetBand" class="w-full px-4 py-3.5 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 bg-stoneArch-50 dark:bg-stoneArch-900 text-sm focus:outline-none focus:border-terracotta-500">
+                          <option value="500–1,000 sq ft ($150K – $350K)">500–1,000 sq ft ($150K – $350K)</option>
+                          <option value="1,000–2,500 sq ft ($350K – $850K)" selected>1,000–2,500 sq ft ($350K – $850K)</option>
+                          <option value="2,500–4,500 sq ft ($850K – $1.8M)">2,500–4,500 sq ft ($850K – $1.8M)</option>
+                          <option value="4,500+ sq ft / Commercial ($1.8M+)">4,500+ sq ft / Commercial ($1.8M+)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Site Location & Timeline -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label for="site-location" class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2">03. Project City / Region *</label>
+                        <input type="text" id="site-location" name="siteLocation" placeholder="e.g., Bend, Oregon or Seattle, WA" required class="w-full px-4 py-3 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 bg-stoneArch-50 dark:bg-stoneArch-900 text-sm focus:outline-none focus:border-terracotta-500" />
+                      </div>
+                      <div>
+                        <label for="target-timeline" class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2">Target Start Window</label>
+                        <select id="target-timeline" name="timeline" class="w-full px-4 py-3 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 bg-stoneArch-50 dark:bg-stoneArch-900 text-sm focus:outline-none focus:border-terracotta-500">
+                          <option value="Immediate (Within 30 Days)">Immediate (Within 30 Days)</option>
+                          <option value="Q2 / Q3 2027">Q2 / Q3 2027</option>
+                          <option value="Late 2027 / Land Acquisition Phase">Late 2027 / Land Acquisition Phase</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-stoneArch-200 dark:border-stoneArch-700">
+                      <div>
+                        <label for="client-name" class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2">04. Your Name *</label>
+                        <input type="text" id="client-name" name="clientName" placeholder="Clara Lindqvist" required class="w-full px-4 py-3 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 bg-stoneArch-50 dark:bg-stoneArch-900 text-sm focus:outline-none focus:border-terracotta-500" />
+                      </div>
+                      <div>
+                        <label for="client-email" class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2">Email Address *</label>
+                        <input type="email" id="client-email" name="clientEmail" placeholder="clara@domain.com" required class="w-full px-4 py-3 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 bg-stoneArch-50 dark:bg-stoneArch-900 text-sm focus:outline-none focus:border-terracotta-500" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="spatial-brief" class="block font-mono text-xs uppercase tracking-wider font-semibold mb-2">Spatial Vision &amp; Site Notes</label>
+                      <textarea id="spatial-brief" name="brief" rows="3" placeholder="Tell us about your land, existing building, daylight goals, or desired atmosphere..." class="w-full px-4 py-3 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 bg-stoneArch-50 dark:bg-stoneArch-900 text-sm focus:outline-none focus:border-terracotta-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-base transition-colors shadow-lg">
+                      Submit Spatial Commission Brief
+                    </button>
+                  </form>
+
+                  <!-- Instant Confirmation Dossier -->
+                  <div id="inquiry-confirmation" class="hidden space-y-6">
+                    <div class="p-6 rounded-2xl bg-sage-100/70 dark:bg-sage-600/20 border border-sage-500/40 text-center">
+                      <span class="font-mono text-xs uppercase tracking-widest text-sage-600 dark:text-emerald-300 font-bold">Commission Dossier Logged</span>
+                      <h3 class="font-serif font-bold text-3xl mt-1">Consultation Request Confirmed</h3>
+                      <p class="font-mono text-xs mt-2">Dossier Reference: <strong id="dossier-ref" class="text-terracotta-500"></strong></p>
+                    </div>
+
+                    <div id="dossier-summary" class="p-6 rounded-2xl bg-stoneArch-50 dark:bg-stoneArch-900 border border-stoneArch-200 dark:border-stoneArch-700 space-y-2.5 text-sm">
+                      <!-- Populated dynamically -->
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                      <button onclick="resetInquiryForm()" class="flex-1 py-3.5 rounded-xl bg-stoneArch-900 dark:bg-stoneArch-50 text-stoneArch-50 dark:text-stoneArch-900 font-semibold text-xs uppercase tracking-wider">
+                        Submit Another Brief
+                      </button>
+                      <button onclick="navigateTo('/journal')" class="flex-1 py-3.5 rounded-xl border border-stoneArch-300 dark:border-stoneArch-600 font-semibold text-xs uppercase tracking-wider">
+                        Download Planning Checklist
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: Studio Location, Hours & Direct Coordinates -->
+              <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white dark:bg-stoneArch-800 rounded-3xl p-7 border border-stoneArch-200 dark:border-stoneArch-700 space-y-5">
+                  <span class="font-mono text-xs uppercase tracking-widest text-terracotta-500 font-semibold">Studio Headquarters</span>
+                  <h2 class="font-serif font-bold text-2xl">Portland Material Library &amp; Loft</h2>
+                  <p class="text-sm text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">
+                    Clients are welcome to visit our Pearl District studio to inspect full-scale timber joinery samples, lime plaster boards, and basswood architectural models.
+                  </p>
+
+                  <!-- Vector Architectural Map Diagram -->
+                  <div class="rounded-2xl bg-stoneArch-100 dark:bg-stoneArch-900 border border-stoneArch-200 dark:border-stoneArch-700 p-4">
+                    <svg class="w-full h-40 text-stoneArch-800 dark:text-stoneArch-200" viewBox="0 0 360 150" fill="none" stroke="currentColor" stroke-width="1.2">
+                      <line x1="0" y1="45" x2="360" y2="45" stroke-opacity="0.35" stroke-width="6" />
+                      <line x1="0" y1="110" x2="360" y2="110" stroke-opacity="0.35" stroke-width="6" />
+                      <line x1="95" y1="0" x2="95" y2="150" stroke-opacity="0.35" stroke-width="6" />
+                      <line x1="255" y1="0" x2="255" y2="150" stroke-opacity="0.35" stroke-width="6" />
+                      <circle cx="175" cy="78" r="16" class="text-terracotta-500/20 fill-current" />
+                      <circle cx="175" cy="78" r="5" class="text-terracotta-500 fill-current" />
+                      <text x="190" y="81" font-size="9" font-family="monospace" fill="currentColor" stroke="none">OLIVER'S SPACES // 742 NW FLANDERS</text>
+                    </svg>
+                  </div>
+
+                  <div class="space-y-3 pt-2 text-sm">
+                    <div class="flex justify-between border-b border-stoneArch-200 dark:border-stoneArch-700 pb-2">
+                      <span class="text-stoneArch-700 dark:text-stoneArch-300">Address</span>
+                      <span class="font-medium text-right">742 NW Flanders Loft, Suite 4B<br />Portland, OR 97209</span>
+                    </div>
+                    <div class="flex justify-between border-b border-stoneArch-200 dark:border-stoneArch-700 pb-2">
+                      <span class="text-stoneArch-700 dark:text-stoneArch-300">Studio Hours</span>
+                      <span class="font-mono text-xs text-right">Mon–Fri: 9:00 AM – 6:00 PM PST<br />Sat: By Appointment Only</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-stoneArch-700 dark:text-stoneArch-300">Direct Line</span>
+                      <span class="font-mono text-xs">+1 (503) 555-0148</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. ROUTING, THEME SWITCHER & INTERACTIVE CONTROLLERS
+    // =========================================================================
+    let activeRoute = '/';
+
+    function navigateTo(route) {
+      const cleanRoute = route || '/';
+      activeRoute = cleanRoute;
+
+      if (window.location.hash !== '#' + cleanRoute) {
+        window.history.pushState(null, '', '#' + cleanRoute);
+      }
+
+      const outlet = document.getElementById('app-outlet');
+      if (!outlet) return;
+
+      switch (cleanRoute) {
+        case '/spaces':
+          outlet.innerHTML = renderSpacesPage('All');
+          break;
+        case '/studio':
+          outlet.innerHTML = renderStudioPage();
+          break;
+        case '/journal':
+          outlet.innerHTML = renderJournalPage('All');
+          break;
+        case '/inquire':
+          outlet.innerHTML = renderInquirePage();
+          break;
+        case '/':
+        default:
+          activeRoute = '/';
+          outlet.innerHTML = renderHomePage();
+          break;
+      }
+
+      syncActiveNavState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncActiveNavState() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const r = btn.getAttribute('data-route');
+        if (r === activeRoute) {
+          btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold bg-stoneArch-200/80 dark:bg-stoneArch-800 text-terracotta-500 transition-all';
+        } else {
+          btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-medium text-stoneArch-700 dark:text-stoneArch-300 hover:text-stoneArch-900 dark:hover:text-white transition-all';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const r = btn.getAttribute('data-route');
+        if (r === activeRoute) {
+          btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold bg-stoneArch-200/70 dark:bg-stoneArch-800 text-terracotta-500 flex items-center justify-between';
+        } else {
+          btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between';
+        }
+      });
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      const openSvg = document.getElementById('drawer-open-svg');
+      const closeSvg = document.getElementById('drawer-close-svg');
+      const isHidden = drawer.classList.contains('hidden');
+
+      drawer.classList.toggle('hidden', !isHidden);
+      openSvg.classList.toggle('hidden', isHidden);
+      closeSvg.classList.toggle('hidden', !isHidden);
+    }
+
+    // Light / Dark Mode Switcher
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem('oliversspaces_theme', isDark ? 'dark' : 'light');
+      showToast(isDark ? 'Switched to Obsidian Dark Studio Mode' : 'Switched to Alabaster Light Studio Mode');
+    }
+
+    // Filter Spaces Portfolio
+    function filterSpaces(category) {
+      const outlet = document.getElementById('app-outlet');
+      if (outlet) outlet.innerHTML = renderSpacesPage(category);
+    }
+
+    // Filter Journal Essays
+    function filterJournal(category) {
+      const outlet = document.getElementById('app-outlet');
+      if (outlet) outlet.innerHTML = renderJournalPage(category);
+    }
+
+    // Open Project Blueprint Dossier Modal
+    function openProjectModal(projectId) {
+      const prj = STUDIO_DATA.projects.find(p => p.id === projectId);
+      if (!prj) return;
+
+      document.getElementById('modal-tag').textContent = `${prj.code} // ${prj.category}`;
+      document.getElementById('modal-subtag').textContent = `${prj.location} (${prj.year})`;
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="space-y-2">
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl">${prj.title}</h2>
+          <p class="text-sm text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed">${prj.summary}</p>
+        </div>
+
+        <div class="rounded-2xl bg-stoneArch-100 dark:bg-stoneArch-900 border border-stoneArch-200 dark:border-stoneArch-700 p-5 h-56">
+          ${getBlueprintSVG(prj.blueprintType)}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+          <div class="p-4 rounded-2xl bg-stoneArch-100/70 dark:bg-stoneArch-900/60 border border-stoneArch-200 dark:border-stoneArch-700">
+            <span class="text-stoneArch-700 dark:text-stoneArch-300 block mb-1">TOTAL FLOOR AREA</span>
+            <strong class="text-base">${prj.area}</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-stoneArch-100/70 dark:bg-stoneArch-900/60 border border-stoneArch-200 dark:border-stoneArch-700">
+            <span class="text-stoneArch-700 dark:text-stoneArch-300 block mb-1">SUSTAINABILITY RATING</span>
+            <strong class="text-sage-600 dark:text-emerald-400">${prj.sustainability}</strong>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-wider font-semibold mb-2.5">Spatial Zone Breakdown</h3>
+          <div class="space-y-2.5">
+            ${prj.spatialBreakdown.map(z => `
+              <div class="p-3.5 rounded-xl border border-stoneArch-200 dark:border-stoneArch-700 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <div>
+                  <div class="font-semibold text-sm">${z.zone}</div>
+                  <div class="text-xs text-stoneArch-700 dark:text-stoneArch-300">${z.note}</div>
+                </div>
+                <span class="font-mono text-xs text-terracotta-500 font-semibold shrink-0">${z.size}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-wider font-semibold mb-2">Primary Material Palette</h3>
+          <div class="flex flex-wrap gap-2">
+            ${prj.materials.map(mat => `
+              <span class="px-3 py-1.5 rounded-lg bg-stoneArch-100 dark:bg-stoneArch-700 font-mono text-xs">${mat}</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('studio-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Open Journal Essay Modal
+    function openJournalModal(articleId) {
+      const art = STUDIO_DATA.articles.find(a => a.id === articleId);
+      if (!art) return;
+
+      document.getElementById('modal-tag').textContent = art.category;
+      document.getElementById('modal-subtag').textContent = `${art.date} • ${art.readTime}`;
+      document.getElementById('modal-content').innerHTML = `
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl leading-tight">${art.title}</h2>
+        <div class="space-y-4 text-sm sm:text-base text-stoneArch-700 dark:text-stoneArch-300 leading-relaxed pt-2">
+          ${art.body}
+        </div>
+      `;
+
+      const modal = document.getElementById('studio-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStudioModal() {
+      const modal = document.getElementById('studio-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // FAQ Accordion
+    function toggleFaqItem(idx) {
+      const panel = document.getElementById(`faq-panel-${idx}`);
+      const plus = document.getElementById(`faq-plus-${idx}`);
+      if (!panel) return;
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      if (plus) plus.style.transform = isHidden ? 'rotate(45deg)' : 'rotate(0deg)';
+    }
+
+    // Checklist Text Content & Download / Copy Utilities
+    const CHECKLIST_TEXT = `OLIVER'S SPACES (oliversspaces.one)
+PRE-COMMISSION SPATIAL PLANNING CHECKLIST
+============================================================
+
+01. SITE & SOLAR ORIENTATION
+- Parcel boundary survey or floorplan dimensions
+- South-facing daylight exposures & existing tree canopy map
+- Prevailing wind direction & acoustic surroundings
+
+02. DAILY RITUAL MAPPING
+- Quiet deep-work / reading zones requiring acoustic isolation
+- Social gathering & culinary hearth flow
+- Morning vs. evening natural light preferences
+
+03. MATERIAL & TACTILE PALETTE
+- Preferred timber species (Douglas fir, white oak, cedar, CLT)
+- Mineral wall finishes (natural lime plaster, micro-cement, brick)
+- Indoor air quality & zero-VOC requirements
+
+04. TARGET TIMELINE & INVESTMENT RANGE
+- Desired architectural design kick-off & target move-in season
+- Overall construction or modular fabrication budget band
+
+Studio Contact: studio@oliversspaces.one | +1 (503) 555-0148`;
+
+    function copySpatialChecklist() {
+      const ta = document.createElement('textarea');
+      ta.value = CHECKLIST_TEXT;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Spatial Planning Checklist copied to clipboard!');
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadChecklistTxt() {
+      const blob = new Blob([CHECKLIST_TEXT], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Olivers-Spaces-Planning-Checklist.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Olivers-Spaces-Planning-Checklist.txt');
+    }
+
+    // Inquiry Form Submission
+    function handleInquirySubmit(event) {
+      event.preventDefault();
+      const fd = new FormData(event.target);
+      const refId = 'OS-' + Math.floor(10000 + Math.random() * 90000);
+
+      document.getElementById('dossier-ref').textContent = refId;
+      document.getElementById('dossier-summary').innerHTML = `
+        <div class="flex justify-between py-1 border-b border-stoneArch-200 dark:border-stoneArch-700">
+          <span class="opacity-75">Client:</span>
+          <strong>${fd.get('clientName')} (${fd.get('clientEmail')})</strong>
+        </div>
+        <div class="flex justify-between py-1 border-b border-stoneArch-200 dark:border-stoneArch-700">
+          <span class="opacity-75">Consultation Mode:</span>
+          <strong>${fd.get('meetingMode')}</strong>
+        </div>
+        <div class="flex justify-between py-1 border-b border-stoneArch-200 dark:border-stoneArch-700">
+          <span class="opacity-75">Spatial Typology:</span>
+          <strong>${fd.get('projectType')}</strong>
+        </div>
+        <div class="flex justify-between py-1 border-b border-stoneArch-200 dark:border-stoneArch-700">
+          <span class="opacity-75">Area / Budget Band:</span>
+          <strong>${fd.get('budgetBand')}</strong>
+        </div>
+        <div class="flex justify-between py-1">
+          <span class="opacity-75">Site &amp; Timeline:</span>
+          <strong>${fd.get('siteLocation')} &bull; ${fd.get('timeline')}</strong>
+        </div>
+      `;
+
+      event.target.classList.add('hidden');
+      document.getElementById('inquiry-confirmation').classList.remove('hidden');
+      showToast('Spatial commission dossier confirmed (' + refId + ')');
+    }
+
+    function resetInquiryForm() {
+      const form = document.getElementById('inquiry-form');
+      const conf = document.getElementById('inquiry-confirmation');
+      if (form && conf) {
+        form.reset();
+        conf.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+    }
+
+    // Hash Navigation & Keyboard Esc Listener
+    window.addEventListener('hashchange', () => {
+      const r = window.location.hash.replace('#', '') || '/';
+      if (r !== activeRoute) navigateTo(r);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeStudioModal();
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('oliversspaces_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      const initialRoute = window.location.hash.replace('#', '') || '/';
+      navigateTo(initialRoute);
+    });
+  </script>
+</body>
+</html>
